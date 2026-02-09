@@ -1,0 +1,89 @@
+```html
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Spring Boot File API Tester</title>
+    <style>
+        body { font-family: Arial; margin: 30px; }
+        fieldset { margin-bottom: 20px; padding: 15px; }
+        legend { font-weight: bold; }
+        input, button { margin-top: 10px; }
+    </style>
+</head>
+<body>
+
+<h2>Spring Boot File Handling - API Tester</h2>
+
+<!-- ==================== 1) UPLOAD FILE ==================== -->
+<fieldset>
+    <legend>1) Upload File (POST /files/upload)</legend>
+
+    <form action="http://localhost:8080/files/upload"
+          method="post"
+          enctype="multipart/form-data">
+
+        Select file:
+        <input type="file" name="file" required>
+        <br><br>
+        <button type="submit">Upload File</button>
+    </form>
+</fieldset>
+
+<!-- ==================== 2) LIST ALL FILES ==================== -->
+<fieldset>
+    <legend>2) List All Files (GET /files/all)</legend>
+
+    <form action="http://localhost:8080/files/all" method="get">
+        <button type="submit">Get All Files</button>
+    </form>
+</fieldset>
+
+<!-- ==================== 3) DOWNLOAD FILE ==================== -->
+<fieldset>
+    <legend>3) Download File (GET /files/download/{filename})</legend>
+
+    <form id="downloadForm" onsubmit="downloadFile(event)">
+        Enter filename:
+        <input type="text" id="downloadFileName" placeholder="example.pdf" required>
+        <br><br>
+        <button type="submit">Download</button>
+    </form>
+
+    <script>
+        function downloadFile(e) {
+            e.preventDefault();
+            const name = document.getElementById("downloadFileName").value;
+            window.location.href = "http://localhost:8080/files/download/" + name;
+        }
+    </script>
+</fieldset>
+
+<!-- ==================== 4) DELETE FILE ==================== -->
+<fieldset>
+    <legend>4) Delete File (DELETE /files/delete/{filename})</legend>
+
+    <form id="deleteForm" onsubmit="deleteFile(event)">
+        Enter filename:
+        <input type="text" id="deleteFileName" placeholder="example.pdf" required>
+        <br><br>
+        <button type="submit">Delete</button>
+    </form>
+
+    <script>
+        function deleteFile(e) {
+            e.preventDefault();
+            const name = document.getElementById("deleteFileName").value;
+
+            fetch("http://localhost:8080/files/delete/" + name, {
+                method: "DELETE"
+            })
+            .then(res => res.text())
+            .then(msg => alert(msg))
+            .catch(err => alert("Error: " + err));
+        }
+    </script>
+</fieldset>
+
+</body>
+</html>
+```
